@@ -5,6 +5,10 @@ namespace GUITask
         public Form1()
         {
             InitializeComponent();
+
+            txtNumberA.Text=Properties.Settings.Default.numberA.ToString();
+            txtNumberB.Text=Properties.Settings.Default.numberB.ToString();
+            txtNumberC.Text=Properties.Settings.Default.numberC.ToString();
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -20,6 +24,11 @@ namespace GUITask
                 return;            
             }
 
+            Properties.Settings.Default.numberA = numberA;
+            Properties.Settings.Default.numberB = numberB;
+            Properties.Settings.Default.numberC = numberC;
+            Properties.Settings.Default.Save();
+
             var result = Logic.Compare(numberA, numberB, numberC);
 
             if (result == null)
@@ -28,7 +37,10 @@ namespace GUITask
             }
             else
             {
-                MessageBox.Show("Самое большое число: " + result.Max + "\nСамое маленькое число: " +
+                var maxNumber = result.Max;
+                var minNumber = result.Min;
+                var avgNumber = result.Avg;
+                MessageBox.Show("Самое большое число: " + maxNumber + "\nСамое маленькое число: " +
                     result.Min + "\nСреднее число: " + result.Avg);
             }
         }
